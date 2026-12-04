@@ -1,7 +1,28 @@
 'use client';
 
 import React, { useState } from 'react';
+import { createClient } from '@supabase/supabase-js';
+import bcrypt from 'bcryptjs';
 import BusinessSearch, { type SelectedBusiness } from './BusinessSearch';
+
+const supabaseUrl =
+  import.meta.env.PUBLIC_SUPABASE_URL ||
+  import.meta.env.NEXT_PUBLIC_SUPABASE_URL ||
+  '';
+const supabaseAnonKey =
+  import.meta.env.PUBLIC_SUPABASE_ANON_KEY ||
+  import.meta.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  '';
+
+const supabase =
+  supabaseUrl && supabaseAnonKey
+    ? createClient(supabaseUrl, supabaseAnonKey, {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+        },
+      })
+    : null;
 
 interface ActivationFormProps {
   cardId: string;
@@ -36,8 +57,13 @@ export default function ActivationForm({ cardId }: ActivationFormProps) {
       return;
     }
 
-    if (pin.length !== 4) {
+    if (!/^\d{4}$/.test(pin)) {
       setErrorMessage('PIN aktivasi harus terdiri dari 4 digit angka.');
+      return;
+    }
+
+    if (!supabase) {
+      setErrorMessage('Konfigurasi Supabase belum tersedia. Hubungi admin Cardi Loyal.');
       return;
     }
 
@@ -45,48 +71,36 @@ export default function ActivationForm({ cardId }: ActivationFormProps) {
     setErrorMessage(null);
 
     try {
-      const response = await fetch('/api/activate', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          cardId,
-          businessName: selectedBusiness.name,
-          placeId: selectedBusiness.placeId,
-          reviewUrl: selectedBusiness.reviewUrl,
-          pin,
-        }),
+      const cleanPlaceId = selectedBusiness.placeId.trim();
+      const standardizedReviewUrl = cleanPlaceId
+        ? `https://search.google.com/local/writereview?placeid=${cleanPlaceId}`
+        : selectedBusiness.reviewUrl.trim();
+      const pinHash = bcrypt.hashSync(pin, 10);
+
+      const { data, error } = await supabase.rpc('activate_card', {
+        p_card_id: cardId,
+        p_business_name: selectedBusiness.name.trim(),
+        p_place_id: cleanPlaceId,
+        p_review_url: standardizedReviewUrl,
+        p_pin_hash: pinHash,
       });
 
-      const rawText = await response.text();
-      let result: { error?: string; data?: { reviewUrl?: string } } | null = null;
+      const rpcResult = data as {
+        success?: boolean;
+        error?: string;
+        review_url?: string;
+        data?: { reviewUrl?: string };
+      } | null;
 
-      if (rawText) {
-        try {
-          result = JSON.parse(rawText);
-        } catch {
-          result = null;
-        }
-      }
-
-      if (!response.ok) {
-        throw new Error(
-          result?.error ||
-            (rawText && !rawText.trim().startsWith('<')
-              ? `Gagal mengaktifkan kartu (HTTP ${response.status}): ${rawText.slice(0, 120)}`
-              : `Gagal mengaktifkan kartu (HTTP ${response.status}).`)
-        );
-      }
-
-      if (!result) {
-        throw new Error('Respons server tidak valid. Silakan coba lagi.');
+      if (error || !rpcResult?.success) {
+        throw new Error(rpcResult?.error || error?.message || 'Gagal mengaktifkan kartu');
       }
 
       setIsSuccess(true);
 
       // Otomatis arahkan pengguna ke tautan Google Review bisnis yang baru diaktifkan
-      const targetUrl = result.data?.reviewUrl || selectedBusiness.reviewUrl;
+      const targetUrl =
+        rpcResult.review_url || rpcResult.data?.reviewUrl || standardizedReviewUrl;
       setTimeout(() => {
         window.location.href = targetUrl;
       }, 1200);
