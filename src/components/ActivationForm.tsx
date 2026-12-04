@@ -11,8 +11,7 @@ const supabaseUrl =
   '';
 const supabaseAnonKey =
   import.meta.env.PUBLIC_SUPABASE_ANON_KEY ||
-  import.meta.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  '';
+  '<TEMPEL_KEY_PUBLISHABLE_ANDA>';
 
 const supabase =
   supabaseUrl && supabaseAnonKey

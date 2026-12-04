@@ -6,13 +6,13 @@ const supabaseUrl =
   '';
 
 const supabaseKey =
-  (typeof import.meta !== 'undefined' && (import.meta.env.PUBLIC_SUPABASE_ANON_KEY || import.meta.env.SUPABASE_SERVICE_ROLE_KEY)) ||
-  (typeof process !== 'undefined' ? process.env?.SUPABASE_SERVICE_ROLE_KEY?.trim() || process.env?.PUBLIC_SUPABASE_ANON_KEY?.trim() : '') ||
-  '';
+  (typeof import.meta !== 'undefined' && import.meta.env.PUBLIC_SUPABASE_ANON_KEY) ||
+  (typeof process !== 'undefined' ? process.env?.PUBLIC_SUPABASE_ANON_KEY?.trim() : '') ||
+  '<TEMPEL_KEY_PUBLISHABLE_ANDA>';
 
-if (!supabaseUrl || !supabaseKey) {
+if (!supabaseUrl || !supabaseKey || supabaseKey === '<TEMPEL_KEY_PUBLISHABLE_ANDA>') {
   console.warn(
-    '[Supabase Config Warning] Variabel PUBLIC_SUPABASE_URL/NEXT_PUBLIC_SUPABASE_URL atau PUBLIC_SUPABASE_ANON_KEY/SUPABASE_SERVICE_ROLE_KEY belum terisi dengan benar di .env.local'
+    '[Supabase Config Warning] Variabel PUBLIC_SUPABASE_URL/NEXT_PUBLIC_SUPABASE_URL atau PUBLIC_SUPABASE_ANON_KEY belum terisi dengan benar di .env.local'
   );
 }
 
