@@ -57,6 +57,9 @@ declare global {
     google?: {
       maps?: {
         importLibrary?: (libraryName: string) => Promise<unknown>;
+        places?: {
+          AutocompleteSuggestion?: AutocompleteSuggestionStatic;
+        };
       };
     };
   }
@@ -103,29 +106,58 @@ export default function BusinessSearch({
     }
 
     let isMounted = true;
+    let isInitializing = false;
+    let pollInterval: ReturnType<typeof setInterval> | null = null;
     const scriptId = 'google-maps-places-script';
 
+    const stopPolling = () => {
+      if (pollInterval) {
+        clearInterval(pollInterval);
+        pollInterval = null;
+      }
+    };
+
     const initPlacesLibrary = async () => {
+      if (!isMounted || isInitializing || autocompleteSuggestionRef.current) return;
+
+      const directSuggestion = window.google?.maps?.places?.AutocompleteSuggestion;
+      if (directSuggestion) {
+        autocompleteSuggestionRef.current = directSuggestion;
+        setIsLoaded(true);
+        setLoadError(null);
+        stopPolling();
+        return;
+      }
+
       if (!window.google?.maps?.importLibrary) return;
 
+      isInitializing = true;
       try {
-        const { AutocompleteSuggestion } = (await window.google.maps.importLibrary(
-          'places'
-        )) as PlacesLibrary;
+        const placesLib = (await window.google.maps.importLibrary('places')) as Partial<PlacesLibrary>;
+        const suggestionClass =
+          placesLib?.AutocompleteSuggestion || window.google?.maps?.places?.AutocompleteSuggestion;
 
         if (!isMounted) return;
 
-        autocompleteSuggestionRef.current = AutocompleteSuggestion;
+        if (!suggestionClass) {
+          throw new Error('AutocompleteSuggestion tidak tersedia pada Places API.');
+        }
+
+        autocompleteSuggestionRef.current = suggestionClass;
         setIsLoaded(true);
         setLoadError(null);
+        stopPolling();
       } catch (err) {
         if (!isMounted) return;
         console.error('Failed to initialize Google Places API (New):', err);
         setLoadError('Gagal menginisialisasi Google Places API (New)');
+        stopPolling();
+      } finally {
+        isInitializing = false;
       }
     };
 
-    if (window.google?.maps?.importLibrary) {
+    if (window.google?.maps?.places?.AutocompleteSuggestion || window.google?.maps?.importLibrary) {
       void initPlacesLibrary();
       return () => {
         isMounted = false;
@@ -149,14 +181,30 @@ export default function BusinessSearch({
 
     const handleScriptError = () => {
       if (!isMounted) return;
+      stopPolling();
       setLoadError('Gagal memuat Google Maps API. Periksa koneksi atau API Key Anda.');
     };
 
     script.addEventListener('load', handleScriptLoad);
     script.addEventListener('error', handleScriptError);
 
+    // Fallback check in case the static/pre-existing script already loaded before listeners attached
+    let elapsedMs = 0;
+    pollInterval = setInterval(() => {
+      elapsedMs += 100;
+      if (window.google?.maps?.places?.AutocompleteSuggestion || window.google?.maps?.importLibrary) {
+        void initPlacesLibrary();
+      } else if (elapsedMs >= 15000) {
+        stopPolling();
+        if (isMounted && !autocompleteSuggestionRef.current) {
+          setLoadError('Waktu koneksi ke Google Maps Places habis. Periksa koneksi atau API Key Anda.');
+        }
+      }
+    }, 100);
+
     return () => {
       isMounted = false;
+      stopPolling();
       if (script) {
         script.removeEventListener('load', handleScriptLoad);
         script.removeEventListener('error', handleScriptError);
@@ -480,12 +528,21 @@ export default function BusinessSearch({
               </div>
             )}
 
-            <div className="flex items-center justify-end border-t border-zinc-100 bg-zinc-50/80 px-3 py-1.5 text-[10px] font-medium text-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-500">
-              <span>Powered by Google</span>
+            <div className="flex items-center justify-end gap-1.5 border-t border-zinc-100 bg-zinc-50/80 px-3 py-1.5 text-[10px] font-medium text-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-500">
+              <span>Powered by</span>
+              <span className="font-semibold tracking-tight text-zinc-600 dark:text-zinc-300">
+                Google
+              </span>
             </div>
           </div>
         )}
       </div>
+
+      {!displayError && isLoaded && inputValue.trim().length > 0 && inputValue.trim().length < 3 && (
+        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          Ketik minimal 3 karakter untuk mencari bisnis...
+        </p>
+      )}
 
       {displayError && (
         <div className="flex items-start gap-2 rounded-lg bg-amber-50 p-2.5 text-xs text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
