@@ -59,10 +59,28 @@ export default function ActivationForm({ cardId }: ActivationFormProps) {
         }),
       });
 
-      const result = await response.json();
+      const rawText = await response.text();
+      let result: { error?: string; data?: { reviewUrl?: string } } | null = null;
+
+      if (rawText) {
+        try {
+          result = JSON.parse(rawText);
+        } catch {
+          result = null;
+        }
+      }
 
       if (!response.ok) {
-        throw new Error(result.error || 'Gagal mengaktifkan kartu');
+        throw new Error(
+          result?.error ||
+            (rawText && !rawText.trim().startsWith('<')
+              ? `Gagal mengaktifkan kartu (HTTP ${response.status}): ${rawText.slice(0, 120)}`
+              : `Gagal mengaktifkan kartu (HTTP ${response.status}).`)
+        );
+      }
+
+      if (!result) {
+        throw new Error('Respons server tidak valid. Silakan coba lagi.');
       }
 
       setIsSuccess(true);

@@ -20,6 +20,10 @@ const { data, error } = await supabase
 
 const card = data as Card | null;
 const reviewUrl = card?.review_url || card?.google_review_url;
+const googlePlacesApiKey =
+  import.meta.env.PUBLIC_GOOGLE_PLACES_API_KEY ||
+  process.env.NEXT_PUBLIC_GOOGLE_PLACES_API_KEY ||
+  '';
 
 if (card && card.is_active && reviewUrl && !isManage) {
   return Astro.redirect(reviewUrl);
@@ -32,6 +36,15 @@ if (card && card.is_active && reviewUrl && !isManage) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{card ? `Aktivasi Kartu #${cardId} | Cardi Loyal Review` : 'Kartu Tidak Ditemukan'}</title>
+    {googlePlacesApiKey && (
+      <script
+        is:inline
+        id="google-maps-places-script"
+        async
+        defer
+        src={`https://maps.googleapis.com/maps/api/js?key=${googlePlacesApiKey}&libraries=places&language=id&loading=async`}
+      ></script>
+    )}
     <script is:inline src="https://cdn.tailwindcss.com"></script>
     <style is:global>
       /* Fallback style to ensure proper dimensions even before or without external CSS */
@@ -121,4 +134,3 @@ if (card && card.is_active && reviewUrl && !isManage) {
     )}
   </body>
 </html>
-
