@@ -15,18 +15,74 @@ interface BusinessSearchProps {
   placeholder?: string;
 }
 
+interface FormattableText {
+  text?: string;
+  toString(): string;
+}
+
+interface PlaceDetails {
+  id?: string;
+  displayName?: string;
+  formattedAddress?: string;
+  location?: unknown;
+  googleMapsURI?: string;
+  fetchFields(options: { fields: string[] }): Promise<unknown>;
+}
+
+interface PlacePrediction {
+  placeId?: string;
+  text?: FormattableText;
+  mainText?: FormattableText;
+  secondaryText?: FormattableText;
+  toPlace(): PlaceDetails;
+}
+
+interface AutocompleteSuggestionItem {
+  placePrediction?: PlacePrediction;
+}
+
+interface AutocompleteSuggestionStatic {
+  fetchAutocompleteSuggestions(request: {
+    input: string;
+    includedRegionCodes?: string[];
+  }): Promise<{ suggestions: AutocompleteSuggestionItem[] }>;
+}
+
+interface PlacesLibrary {
+  AutocompleteSuggestion: AutocompleteSuggestionStatic;
+}
+
+declare global {
+  interface Window {
+    google?: {
+      maps?: {
+        importLibrary?: (libraryName: string) => Promise<unknown>;
+      };
+    };
+  }
+}
+
 export default function BusinessSearch({
   onSelect,
   selectedBusinessName,
   label = 'Nama Bisnis',
   placeholder = 'Ketik nama bisnis untuk cari otomatis',
 }: BusinessSearchProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
+  const autocompleteSuggestionRef = useRef<AutocompleteSuggestionStatic | null>(null);
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latestQueryIdRef = useRef<number>(0);
+
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const [isSearching, setIsSearching] = useState<boolean>(false);
+  const [isFetchingDetails, setIsFetchingDetails] = useState<boolean>(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [inputValue, setInputValue] = useState<string>(selectedBusinessName || '');
   const [prevBusinessName, setPrevBusinessName] = useState<string | undefined>(selectedBusinessName);
+  const [suggestions, setSuggestions] = useState<PlacePrediction[]>([]);
+  const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
+  const [activeIndex, setActiveIndex] = useState<number>(-1);
 
   // Sync state with prop during render (React recommended pattern for state adjustment from props)
   if (selectedBusinessName !== prevBusinessName) {
@@ -46,48 +102,34 @@ export default function BusinessSearch({
       return;
     }
 
+    let isMounted = true;
     const scriptId = 'google-maps-places-script';
 
-    const initAutocomplete = () => {
-      if (!inputRef.current || !window.google?.maps?.places) return;
+    const initPlacesLibrary = async () => {
+      if (!window.google?.maps?.importLibrary) return;
 
       try {
-        const autocomplete = new window.google.maps.places.Autocomplete(
-          inputRef.current,
-          {
-            componentRestrictions: { country: 'id' },
-            fields: ['place_id', 'name', 'formatted_address', 'geometry'],
-          }
-        );
+        const { AutocompleteSuggestion } = (await window.google.maps.importLibrary(
+          'places'
+        )) as PlacesLibrary;
 
-        autocomplete.addListener('place_changed', () => {
-          const place = autocomplete.getPlace();
+        if (!isMounted) return;
 
-          if (place && place.place_id && place.name) {
-            const placeId = place.place_id;
-            const name = place.name;
-            const reviewUrl = `https://search.google.com/local/writereview?placeid=${placeId}`;
-
-            setInputValue(name);
-            onSelect({
-              name,
-              placeId,
-              reviewUrl,
-            });
-          }
-        });
-
-        autocompleteRef.current = autocomplete;
+        autocompleteSuggestionRef.current = AutocompleteSuggestion;
         setIsLoaded(true);
+        setLoadError(null);
       } catch (err) {
-        console.error('Failed to initialize Google Places Autocomplete:', err);
-        setLoadError('Gagal menginisialisasi Google Places Autocomplete');
+        if (!isMounted) return;
+        console.error('Failed to initialize Google Places API (New):', err);
+        setLoadError('Gagal menginisialisasi Google Places API (New)');
       }
     };
 
-    if (window.google?.maps?.places) {
-      initAutocomplete();
-      return;
+    if (window.google?.maps?.importLibrary) {
+      void initPlacesLibrary();
+      return () => {
+        isMounted = false;
+      };
     }
 
     let script = document.getElementById(scriptId) as HTMLScriptElement | null;
@@ -95,17 +137,18 @@ export default function BusinessSearch({
     if (!script) {
       script = document.createElement('script');
       script.id = scriptId;
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places&language=id`;
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places&language=id&loading=async`;
       script.async = true;
       script.defer = true;
       document.head.appendChild(script);
     }
 
     const handleScriptLoad = () => {
-      initAutocomplete();
+      void initPlacesLibrary();
     };
 
     const handleScriptError = () => {
+      if (!isMounted) return;
       setLoadError('Gagal memuat Google Maps API. Periksa koneksi atau API Key Anda.');
     };
 
@@ -113,18 +156,174 @@ export default function BusinessSearch({
     script.addEventListener('error', handleScriptError);
 
     return () => {
+      isMounted = false;
       if (script) {
         script.removeEventListener('load', handleScriptLoad);
         script.removeEventListener('error', handleScriptError);
       }
     };
-  }, [apiKey, onSelect]);
+  }, [apiKey]);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setInputValue(value);
+
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+    }
+
+    const trimmed = value.trim();
+    if (trimmed.length < 3) {
+      latestQueryIdRef.current += 1;
+      setSuggestions([]);
+      setIsDropdownOpen(false);
+      setIsSearching(false);
+      setActiveIndex(-1);
+      return;
+    }
+
+    if (!autocompleteSuggestionRef.current) {
+      return;
+    }
+
+    setIsSearching(true);
+    debounceTimerRef.current = setTimeout(async () => {
+      const currentQueryId = ++latestQueryIdRef.current;
+
+      try {
+        const { suggestions: rawSuggestions } =
+          await autocompleteSuggestionRef.current!.fetchAutocompleteSuggestions({
+            input: trimmed,
+            includedRegionCodes: ['id'],
+          });
+
+        if (currentQueryId !== latestQueryIdRef.current) return;
+
+        const predictions = (rawSuggestions || [])
+          .map((item) => item.placePrediction)
+          .filter((prediction): prediction is PlacePrediction => Boolean(prediction));
+
+        setSuggestions(predictions);
+        setIsDropdownOpen(true);
+        setActiveIndex(-1);
+        setLoadError(null);
+      } catch (err) {
+        if (currentQueryId !== latestQueryIdRef.current) return;
+        console.error('Failed to fetch autocomplete suggestions:', err);
+        setSuggestions([]);
+        setIsDropdownOpen(false);
+        setLoadError('Gagal mencari bisnis melalui Google Places API.');
+      } finally {
+        if (currentQueryId === latestQueryIdRef.current) {
+          setIsSearching(false);
+        }
+      }
+    }, 300);
+  };
+
+  const handleSelectPrediction = async (prediction: PlacePrediction) => {
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+    }
+
+    setIsDropdownOpen(false);
+    setSuggestions([]);
+    setActiveIndex(-1);
+    setIsFetchingDetails(true);
+    setLoadError(null);
+
+    try {
+      const place = prediction.toPlace();
+      await place.fetchFields({
+        fields: ['id', 'displayName', 'formattedAddress', 'location', 'googleMapsURI'],
+      });
+
+      const placeId = place.id || prediction.placeId;
+      const name =
+        place.displayName ||
+        prediction.mainText?.text ||
+        prediction.text?.toString() ||
+        '';
+
+      if (!placeId || !name) {
+        throw new Error('Detail tempat tidak lengkap.');
+      }
+
+      const reviewUrl = `https://search.google.com/local/writereview?placeid=${placeId}`;
+
+      setInputValue(name);
+      onSelect({
+        name,
+        placeId,
+        reviewUrl,
+      });
+    } catch (err) {
+      console.error('Failed to fetch place details:', err);
+      setLoadError('Gagal memuat detail bisnis. Silakan coba pilih kembali.');
+    } finally {
+      setIsFetchingDetails(false);
+    }
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown' && isDropdownOpen && suggestions.length > 0) {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev < suggestions.length - 1 ? prev + 1 : 0));
+      return;
+    }
+
+    if (e.key === 'ArrowUp' && isDropdownOpen && suggestions.length > 0) {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev > 0 ? prev - 1 : suggestions.length - 1));
+      return;
+    }
+
+    if (e.key === 'Escape') {
+      setIsDropdownOpen(false);
+      return;
+    }
+
     // Prevent submitting parent form when choosing autocomplete options via Enter
     if (e.key === 'Enter') {
       e.preventDefault();
+      if (isDropdownOpen && activeIndex >= 0 && suggestions[activeIndex]) {
+        void handleSelectPrediction(suggestions[activeIndex]);
+      }
     }
+  };
+
+  const handleClear = () => {
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+    }
+    latestQueryIdRef.current += 1;
+    setInputValue('');
+    setSuggestions([]);
+    setIsDropdownOpen(false);
+    setIsSearching(false);
+    setActiveIndex(-1);
+    if (inputRef.current) inputRef.current.focus();
   };
 
   return (
@@ -136,7 +335,7 @@ export default function BusinessSearch({
         {label}
       </label>
 
-      <div className="relative">
+      <div ref={containerRef} className="relative">
         <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-400 dark:text-zinc-500">
           <svg
             className="h-5 w-5"
@@ -158,35 +357,133 @@ export default function BusinessSearch({
           id="business-search-input"
           type="text"
           value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
+          onChange={handleInputChange}
+          onFocus={() => {
+            if (suggestions.length > 0 && inputValue.trim().length >= 3) {
+              setIsDropdownOpen(true);
+            }
+          }}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           autoComplete="off"
+          aria-autocomplete="list"
+          aria-expanded={isDropdownOpen}
           className="w-full rounded-xl border border-zinc-200 bg-white py-3 pl-11 pr-10 text-sm text-zinc-900 shadow-sm transition-all placeholder:text-zinc-400 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-blue-400 dark:focus:ring-blue-400/20"
         />
 
-        {inputValue && (
-          <button
-            type="button"
-            onClick={() => {
-              setInputValue('');
-              if (inputRef.current) inputRef.current.focus();
-            }}
-            className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-zinc-400 hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300"
-            title="Hapus pencarian"
-          >
-            <svg
-              className="h-4 w-4"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
+        {(isSearching || isFetchingDetails) ? (
+          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-blue-500 dark:text-blue-400">
+            <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
+              />
               <path
-                fillRule="evenodd"
-                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-                clipRule="evenodd"
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
               />
             </svg>
-          </button>
+          </div>
+        ) : (
+          inputValue && (
+            <button
+              type="button"
+              onClick={handleClear}
+              className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-zinc-400 hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300"
+              title="Hapus pencarian"
+            >
+              <svg
+                className="h-4 w-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </button>
+          )
+        )}
+
+        {isDropdownOpen && (
+          <div
+            role="listbox"
+            aria-label="Saran lokasi bisnis"
+            className="absolute left-0 right-0 z-50 mt-1.5 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
+          >
+            {suggestions.length > 0 ? (
+              <ul className="max-h-64 divide-y divide-zinc-100 overflow-y-auto dark:divide-zinc-800">
+                {suggestions.map((prediction, index) => {
+                  const mainText =
+                    prediction.mainText?.text ||
+                    prediction.text?.toString() ||
+                    '';
+                  const secondaryText = prediction.secondaryText?.text || '';
+                  const isActive = index === activeIndex;
+
+                  return (
+                    <li key={prediction.placeId || `${mainText}-${index}`}>
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={isActive}
+                        onClick={() => void handleSelectPrediction(prediction)}
+                        className={`flex w-full items-start gap-2.5 px-3.5 py-2.5 text-left transition-colors ${
+                          isActive
+                            ? 'bg-zinc-100 dark:bg-zinc-800'
+                            : 'hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                        }`}
+                      >
+                        <svg
+                          className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400 dark:text-zinc-500"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                          />
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                          />
+                        </svg>
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate text-sm font-medium text-zinc-900 dark:text-white">
+                            {mainText}
+                          </div>
+                          {secondaryText && (
+                            <div className="truncate text-xs text-zinc-500 dark:text-zinc-400">
+                              {secondaryText}
+                            </div>
+                          )}
+                        </div>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <div className="px-4 py-3 text-xs text-zinc-500 dark:text-zinc-400">
+                Bisnis tidak ditemukan. Coba ketik nama atau kota yang lebih spesifik.
+              </div>
+            )}
+
+            <div className="flex items-center justify-end border-t border-zinc-100 bg-zinc-50/80 px-3 py-1.5 text-[10px] font-medium text-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-500">
+              <span>Powered by Google</span>
+            </div>
+          </div>
         )}
       </div>
 
@@ -215,39 +512,6 @@ export default function BusinessSearch({
           Menghubungkan ke Google Maps Places...
         </p>
       )}
-
-      {/* Global CSS helper to ensure Google Places autocomplete dropdown stays on top with modern styling */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-        .pac-container {
-          z-index: 99999 !important;
-          border-radius: 0.75rem;
-          margin-top: 4px;
-          border: 1px solid rgba(228, 228, 231, 1);
-          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1),
-            0 8px 10px -6px rgba(0, 0, 0, 0.1);
-          font-family: inherit;
-        }
-        @media (prefers-color-scheme: dark) {
-          .pac-container {
-            background-color: #18181b;
-            border-color: #27272a;
-          }
-          .pac-item {
-            border-top-color: #27272a;
-            color: #d4d4d8;
-          }
-          .pac-item:hover {
-            background-color: #27272a;
-          }
-          .pac-item-query {
-            color: #ffffff;
-          }
-        }
-      `,
-        }}
-      />
     </div>
   );
 }

@@ -1,0 +1,2159 @@
+---
+// CardiLoyalLanding.astro - Landing Page Kemitraan Cardiloyalreview
+// Tema: LIGHT MODE Default (Bersih, Modern, Elegan & Terang)
+// Tipografi: Plus Jakarta Sans
+// Aksen: Vibrant Orange (#FF6B00 / #EA580C)
+
+interface Props {
+  canonicalPath?: string;
+}
+
+const { canonicalPath = '/cardiloyal' } = Astro.props;
+
+const WA_NUMBER = '6281289895646';
+
+const WA_PAKET_1 = `https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodeURIComponent(
+  'Halo Admin Cardiloyalreview! Saya ingin mendaftar *Paket 1 (Akses Supplier Eksklusif - Rp69.000)*. Mohon info nomor rekening dan aksesnya. Terima kasih!'
+)}`;
+
+const WA_PAKET_2 = `https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodeURIComponent(
+  'Halo Admin Cardiloyalreview! Saya ingin mendaftar *Paket 2 Paling Populer (Panduan Lengkap A-Z + Afiliator - Promo Rp119.000)*. Mohon info nomor rekening dan pengiriman aksesnya. Terima kasih!'
+)}`;
+
+const WA_KONSULTASI = `https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodeURIComponent(
+  'Halo Admin Cardiloyalreview! Saya tertarik dengan peluang kemitraan kartu pintar NFC Google Review. Boleh minta info lebih detail? Terima kasih!'
+)}`;
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO Meta Tags -->
+  <title>Kemitraan Cardiloyalreview — Bisnis Kartu Pintar NFC Google Review UMKM</title>
+  <meta name="description" content="Peluang bisnis kemitraan reseller & afiliator kartu fisik pintar NFC Google Review Cardiloyalreview. Akses supplier tangan pertama Rp15rb/pcs, tanpa minimum order, dropship, dan komisi afiliasi 40%." />
+  <meta name="keywords" content="Cardiloyalreview, kartu NFC Google Review, reseller kartu NFC, kemitraan afiliator, supplier kartu NFC, Google Maps review UMKM" />
+  <link rel="canonical" href={`https://aiagent.cardi.co.id${canonicalPath}`} />
+  
+  <link rel="icon" type="image/svg+xml" href="/favicon-cardiloyal.svg" />
+  <link rel="icon" type="image/png" href="/logo-cardiloyal.png" />
+  <link rel="shortcut icon" href="/favicon-cardiloyal.svg" />
+  <link rel="apple-touch-icon" href="/logo-cardiloyal.png" />
+  <meta name="theme-color" content="#FF6B00" />
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kemitraan Cardiloyalreview — Bisnis Kartu Pintar NFC Google Review" />
+  <meta property="og:description" content="Mulai bisnis reseller kartu pintar NFC Google Review dengan modal super terjangkau. Akses supplier Rp15rb/pcs + panduan closing UMKM." />
+  <meta property="og:image" content="/logo-cardiloyal.png" />
+  
+  <!-- Google Fonts: Plus Jakarta Sans (Mandatory) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       CARDILOYALREVIEW LIGHT THEME CORE
+       Font: Plus Jakarta Sans | Palette: Clean Light Slate + Vibrant Orange
+       ========================================================================== */
+    :root {
+      --clr-bg: #FFFFFF;
+      --clr-bg-subtle: #F8FAFC;
+      --clr-bg-card: #FFFFFF;
+      --clr-border: #E2E8F0;
+      --clr-border-hover: #CBD5E1;
+      
+      --clr-text-title: #0F172A;
+      --clr-text-body: #475569;
+      --clr-text-muted: #64748B;
+      --clr-text-light: #94A3B8;
+
+      --clr-orange: #FF6B00;
+      --clr-orange-dark: #EA580C;
+      --clr-orange-light: #FFF7ED;
+      --clr-orange-border: #FFEDD5;
+      --clr-orange-glow: rgba(255, 107, 0, 0.25);
+      
+      --clr-green: #10B981;
+      --clr-green-light: #ECFDF5;
+
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-xl: 0 20px 35px -8px rgba(15, 23, 42, 0.1), 0 10px 15px -5px rgba(15, 23, 42, 0.04);
+      --shadow-orange: 0 10px 30px -5px rgba(234, 88, 12, 0.35);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--clr-bg);
+      color: var(--clr-text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Urgency Bar */
+    .top-bar {
+      background: linear-gradient(90deg, #FFF7ED 0%, #FFEDD5 50%, #FFF7ED 100%);
+      border-bottom: 1px solid #FED7AA;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #9A3412;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .top-bar-badge {
+      background: #EA580C;
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--clr-border);
+      transition: all 0.25s ease;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgba(255, 107, 0, 0.22);
+    }
+
+    .brand-title-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--clr-text-title);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-name span {
+      color: var(--clr-orange);
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--clr-text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--clr-text-body);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--clr-orange-dark);
+    }
+
+    .nav-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--clr-orange-dark);
+      border: 1.5px solid #FFEDD5;
+      background-color: var(--clr-orange-light);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .nav-cta-btn:hover {
+      background-color: var(--clr-orange);
+      color: #FFFFFF;
+      border-color: var(--clr-orange);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25);
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      color: var(--clr-text-title);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 50% 10%, #FFF7ED 0%, #FFFFFF 65%);
+      padding: 70px 0 80px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #C2410C;
+      margin-bottom: 20px;
+    }
+
+    .hero-pill-dot {
+      width: 8px;
+      height: 8px;
+      background: #EA580C;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.2);
+    }
+
+    .hero-h1 {
+      font-size: clamp(34px, 4.2vw, 50px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--clr-text-title);
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero-h1 .gradient-text {
+      background: linear-gradient(135deg, #FF6B00 0%, #EA580C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 17.5px;
+      color: var(--clr-text-body);
+      line-height: 1.65;
+      margin-bottom: 32px;
+      max-width: 580px;
+    }
+
+    .hero-action-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .btn-primary-orange {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #FF6B00 0%, #EA580C 100%);
+      color: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 800;
+      padding: 16px 30px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-orange);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary-orange:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 35px -5px rgba(234, 88, 12, 0.45);
+      background: linear-gradient(135deg, #FF7A1A 0%, #C2410C 100%);
+    }
+
+    .btn-secondary-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      color: var(--clr-text-title);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 15px 24px;
+      border-radius: 12px;
+      border: 1.5px solid var(--clr-border);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary-white:hover {
+      border-color: var(--clr-orange);
+      color: var(--clr-orange-dark);
+      background: #FFF7ED;
+      transform: translateY(-1px);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--clr-border);
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--clr-text-title);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--clr-text-muted);
+      font-weight: 600;
+    }
+
+    /* Hero Visual Card Mockup */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nfc-card-realistic {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1.586 / 1; /* Standard CR80 card ratio */
+      background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+      border-radius: 20px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+      transform: rotate(-2deg);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nfc-card-realistic:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 0 30px 60px -12px rgba(234, 88, 12, 0.3), 0 0 0 2px #EA580C;
+    }
+
+    .card-gloss-overlay {
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: radial-gradient(ellipse at 35% 25%, rgba(255, 255, 255, 0.18) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .chip-gold {
+      width: 46px;
+      height: 34px;
+      background: linear-gradient(135deg, #EAB308 0%, #CA8A04 50%, #FACC15 100%);
+      border-radius: 7px;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4), 0 2px 4px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .chip-gold::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(113, 63, 18, 0.4);
+      border-radius: 4px;
+    }
+
+    .nfc-wave-icon {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .card-center-row {
+      position: relative;
+      z-index: 2;
+    }
+
+    .google-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .stars-row {
+      color: #FBBF24;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 8px;
+    }
+
+    .card-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-holder-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-owner-lbl {
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+
+    .card-owner-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .card-logo-bottom {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-logo-bottom span {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FF6B00;
+    }
+
+    /* Floating Badges on Mockup */
+    .floating-badge {
+      position: absolute;
+      background: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px -3px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--clr-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 5;
+    }
+
+    .badge-top-right {
+      top: -12px;
+      right: -10px;
+    }
+
+    .badge-bot-left {
+      bottom: -16px;
+      left: -15px;
+    }
+
+    .badge-icon-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .badge-icon-orange {
+      background: #FFF7ED;
+      color: #EA580C;
+    }
+
+    .badge-icon-green {
+      background: #ECFDF5;
+      color: #10B981;
+    }
+
+    .badge-txt-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--clr-text-title);
+      line-height: 1.2;
+    }
+
+    .badge-txt-sub {
+      font-size: 11px;
+      color: var(--clr-text-muted);
+      font-weight: 600;
+    }
+
+    /* SECTION 1: FITUR & CARA KERJA */
+    .section {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    .section-grey {
+      background-color: var(--clr-bg-subtle);
+      border-top: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 56px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      color: #C2410C;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 800;
+      color: var(--clr-text-title);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 16.5px;
+      color: var(--clr-text-body);
+      line-height: 1.6;
+    }
+
+    /* Step Cards Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      position: relative;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: #FED7AA;
+    }
+
+    .step-badge-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #FFF7ED;
+      border: 1.5px solid #FED7AA;
+      color: #EA580C;
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .step-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--clr-text-title);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .step-text {
+      font-size: 15px;
+      color: var(--clr-text-body);
+      line-height: 1.65;
+    }
+
+    /* SECTION SIMULASI CUAN */
+    .cuan-card {
+      background: #FFFFFF;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-xl);
+      padding: 44px 48px;
+      box-shadow: var(--shadow-lg);
+      margin-top: 10px;
+    }
+
+    .cuan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .cuan-item {
+      padding: 24px;
+      background: #F8FAFC;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+    }
+
+    .cuan-item.highlight {
+      background: #FFF7ED;
+      border: 2px solid #FF6B00;
+      position: relative;
+      transform: scale(1.04);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cuan-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--clr-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .cuan-price {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--clr-text-title);
+      letter-spacing: -0.02em;
+    }
+
+    .cuan-item.highlight .cuan-price {
+      color: #EA580C;
+    }
+
+    .cuan-note {
+      font-size: 12.5px;
+      color: var(--clr-text-body);
+      margin-top: 6px;
+    }
+
+    .cuan-summary-bar {
+      margin-top: 36px;
+      padding: 22px 28px;
+      background: linear-gradient(90deg, #0F172A 0%, #1E293B 100%);
+      border-radius: var(--radius-md);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cuan-summary-text h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .cuan-summary-text p {
+      font-size: 14px;
+      color: #94A3B8;
+      margin-top: 2px;
+    }
+
+    .cuan-btn-calc {
+      background: #FF6B00;
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .cuan-btn-calc:hover {
+      background: #EA580C;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       SECTION PRICING KEMITRAAN (ADAPTASI TERNAKCUAN #produk LIGHT MODE)
+       2 Kolom: Paket 1 (Rp69rb) vs Paket 2 Paling Populer (Rp119rb)
+       ========================================================================== */
+    .pricing-section {
+      padding: 100px 0 110px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF7ED 50%, #FFFFFF 100%);
+      position: relative;
+    }
+
+    .pricing-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px;
+      align-items: stretch;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* CARD 1: AKSES SUPPLIER EKSKLUSIF (Rp69.000) */
+    .pricing-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--clr-border);
+      border-radius: var(--radius-xl);
+      padding: 42px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: var(--shadow-md);
+      transition: all 0.28s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+      border-color: #CBD5E1;
+    }
+
+    /* CARD 2: PANDUAN LENGKAP A-Z + AFILIATOR (Rp119.000 - PALING POPULER) */
+    .pricing-card.card-popular {
+      border: 2.5px solid #FF6B00;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 5px rgba(255, 107, 0, 0.12), var(--shadow-xl);
+      position: relative;
+    }
+
+    .pricing-card.card-popular:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 0 6px rgba(255, 107, 0, 0.2), 0 25px 45px -10px rgba(234, 88, 12, 0.25);
+    }
+
+    /* Floating Ribbon Badge on Top of Popular Card */
+    .popular-floating-badge {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #FF6B00 0%, #EA580C 100%);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 7px 22px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.4);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tier-category {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--clr-text-muted);
+      margin-bottom: 8px;
+    }
+
+    .card-popular .tier-category {
+      color: #EA580C;
+    }
+
+    .tier-title {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--clr-text-title);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .tier-desc {
+      font-size: 14.5px;
+      color: var(--clr-text-body);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      min-height: 48px;
+    }
+
+    /* Price Box */
+    .price-box {
+      padding: 22px 24px;
+      background: #F8FAFC;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 28px;
+    }
+
+    .card-popular .price-box {
+      background: #FFF7ED;
+      border-color: #FED7AA;
+    }
+
+    .strikethrough-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .old-price {
+      font-size: 15px;
+      color: #94A3B8;
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .discount-pill {
+      background: #FEE2E2;
+      color: #DC2626;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .current-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .price-currency {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--clr-text-title);
+    }
+
+    .price-number {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--clr-text-title);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .card-popular .price-number {
+      color: #EA580C;
+    }
+
+    .price-period {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--clr-text-muted);
+      margin-top: 6px;
+    }
+
+    /* Feature Benefit Checklist */
+    .benefits-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 34px;
+      flex: 1;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--clr-text-body);
+    }
+
+    .benefit-item strong {
+      color: var(--clr-text-title);
+      font-weight: 700;
+    }
+
+    .check-icon-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFF7ED;
+      border: 1.5px solid #FF6B00;
+      color: #EA580C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .card-popular .check-icon-circle {
+      background: #EA580C;
+      border-color: #EA580C;
+      color: #FFFFFF;
+    }
+
+    .check-icon-circle svg {
+      width: 13px;
+      height: 13px;
+      stroke-width: 2.8;
+    }
+
+    /* Action Buttons in Cards */
+    .btn-tier-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-card-outline {
+      background: #FFFFFF;
+      color: var(--clr-text-title);
+      border: 2px solid var(--clr-border);
+    }
+
+    .btn-card-outline:hover {
+      background: #F8FAFC;
+      border-color: var(--clr-orange);
+      color: var(--clr-orange-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-card-filled {
+      background: linear-gradient(135deg, #FF6B00 0%, #EA580C 100%);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: 0 10px 25px -4px rgba(234, 88, 12, 0.4);
+    }
+
+    .btn-card-filled:hover {
+      background: linear-gradient(135deg, #FF7A1A 0%, #C2410C 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -4px rgba(234, 88, 12, 0.5);
+    }
+
+    .instant-guarantee-note {
+      font-size: 12px;
+      color: var(--clr-text-muted);
+      text-align: center;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    /* Trust Guarantee Grid under Pricing */
+    .pricing-trust-bar {
+      margin-top: 54px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 26px 30px;
+      background: #FFFFFF;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-col {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .trust-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #FFF7ED;
+      color: #EA580C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--clr-text-title);
+      line-height: 1.2;
+    }
+
+    .trust-sub {
+      font-size: 11.5px;
+      color: var(--clr-text-muted);
+      margin-top: 2px;
+    }
+
+    /* SECTION FAQ */
+    .faq-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    .faq-item.active {
+      border-color: #FED7AA;
+      box-shadow: 0 4px 14px rgba(255, 107, 0, 0.08);
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-main);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--clr-text-title);
+    }
+
+    .faq-question:hover {
+      color: var(--clr-orange-dark);
+    }
+
+    .faq-chevron {
+      color: var(--clr-text-muted);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--clr-orange);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 24px 22px;
+      font-size: 15px;
+      color: var(--clr-text-body);
+      line-height: 1.65;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* BOTTOM FINAL CTA */
+    .bottom-cta-banner {
+      margin-top: 60px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      border-radius: var(--radius-xl);
+      padding: 56px 48px;
+      text-align: center;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .bottom-cta-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 107, 0, 0.28) 0%, transparent 70%);
+      top: -50px;
+      right: -50px;
+      pointer-events: none;
+    }
+
+    .bottom-cta-h2 {
+      font-size: clamp(28px, 3.8vw, 42px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    .bottom-cta-p {
+      font-size: 16.5px;
+      color: #94A3B8;
+      max-width: 620px;
+      margin: 0 auto 34px;
+      line-height: 1.6;
+    }
+
+    .bottom-cta-btn-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--clr-border);
+      padding: 60px 0 34px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand-desc {
+      font-size: 14px;
+      color: var(--clr-text-muted);
+      line-height: 1.6;
+      margin-top: 14px;
+      max-width: 380px;
+    }
+
+    .footer-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--clr-text-title);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--clr-text-body);
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--clr-orange);
+    }
+
+    .footer-bottom {
+      padding-top: 26px;
+      border-top: 1px solid var(--clr-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--clr-text-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* MOBILE STICKY CTA BAR */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: #FFFFFF;
+      border-top: 1px solid var(--clr-border);
+      padding: 12px 16px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    /* RESPONSIVE MEDIA QUERIES */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        text-align: center;
+      }
+      .hero-sub {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-action-row {
+        justify-content: center;
+      }
+      .hero-metrics {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .cuan-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .pricing-grid-2col {
+        grid-template-columns: 1fr;
+        max-width: 540px;
+        gap: 40px;
+      }
+      .pricing-trust-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-bar {
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+      .nav-cta-btn {
+        display: none;
+      }
+      .hero {
+        padding: 44px 0 56px;
+      }
+      .cuan-card {
+        padding: 24px 20px;
+      }
+      .pricing-card {
+        padding: 34px 24px;
+      }
+      .pricing-trust-bar {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .bottom-cta-banner {
+        padding: 40px 24px;
+      }
+      .mobile-sticky-bar {
+        display: block;
+      }
+      body {
+        padding-bottom: 74px; /* Space for sticky bar */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 1. Top Urgency / Promo Bar -->
+  <div class="top-bar">
+    <span class="top-bar-badge">Peluang Mitra 2025/2026</span>
+    <span>Modal mulai <strong>Rp69.000</strong> sekali bayar • Akses Supplier Rp15rb/pcs tanpa minimum order!</span>
+  </div>
+
+  <!-- 2. Navbar -->
+  <header class="navbar" id="topNav">
+    <div class="container navbar-inner">
+      <a href="#hero" class="brand-wrap">
+        <img src="/logo-cardiloyal.png" alt="Cardi Loyal Review Logo" class="brand-logo-img" width="42" height="42" />
+        <div class="brand-title-box">
+          <span class="brand-name">Cardi Loyal <span>Review</span></span>
+          <span class="brand-tagline">Smart NFC Google Maps Review</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#solusi">Kenapa NFC?</a></li>
+          <li><a href="#cara-kerja">Cara Kerja</a></li>
+          <li><a href="#potensi">Hitung Cuan</a></li>
+          <li><a href="#pricing">Paket Kemitraan</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right Action CTA -->
+      <div>
+        <a href={WA_KONSULTASI} target="_blank" rel="noopener noreferrer" class="nav-cta-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>Chat Admin</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Buka Menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <!-- Hero Text -->
+        <div>
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            <span>PROGRAM KEMITRAAN RESELLER & AFILIATOR RESMI</span>
+          </div>
+
+          <h1 class="hero-h1">
+            Kartu Pintar NFC <span class="gradient-text">Google Review</span>. Sekali Tap, Bintang 5 Meluncur!
+          </h1>
+
+          <p class="hero-sub">
+            Bantu ratusan ribu cafe, resto, klinik, salon, dan toko retail panen ulasan positif Google Maps dalam 3 detik tanpa repot ketik URL. Dapatkan akses supplier kartu tangan pertama dan raih profit berlipat!
+          </p>
+
+          <div class="hero-action-row">
+            <a href="#pricing" class="btn-primary-orange">
+              <span>Pilih Paket Kemitraan</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a href="#cara-kerja" class="btn-secondary-white">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span>Lihat Cara Kerja</span>
+            </a>
+          </div>
+
+          <!-- Micro Stats -->
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-num">Rp15.000</span>
+              <span class="metric-label">Modal Supplier/pcs</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">300%+</span>
+              <span class="metric-label">Margin Keuntungan</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">0 Min. Order</span>
+              <span class="metric-label">Bisa Dropship</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Mockup -->
+        <div class="hero-visual">
+          <div class="nfc-card-realistic">
+            <div class="card-gloss-overlay"></div>
+
+            <div class="card-top-row">
+              <div class="chip-gold"></div>
+              <div class="nfc-wave-icon" title="NFC Contactless">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card-center-row">
+              <div class="google-badge-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#4285F4">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span>Google Maps Review Card</span>
+              </div>
+              <div class="stars-row">
+                <span>⭐⭐⭐⭐⭐</span>
+                <span style="font-size: 13px; font-weight: 800; color: #FFFFFF; margin-left: 4px;">5.0 Rating</span>
+              </div>
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="card-holder-info">
+                <span class="card-owner-lbl">KARTU PINTAR UMKM</span>
+                <span class="card-owner-name">Kopi Senja Nusantara</span>
+              </div>
+              <div class="card-logo-bottom">
+                <img src="/logo-cardiloyal.png" alt="Cardi Loyal" width="24" height="24" style="border-radius: 5px;" />
+                <span>Cardi LoyaL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="floating-badge badge-top-right">
+            <div class="badge-icon-wrap badge-icon-orange">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="badge-txt-title">Tap Sekali Detik</div>
+              <div class="badge-txt-sub">Review Langsung Muncul</div>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-bot-left">
+            <div class="badge-icon-wrap badge-icon-green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <div class="badge-txt-title">Chip NTAG 215 Asli</div>
+              <div class="badge-txt-sub">Kapasitas Lebih Besar, Tahan Air & Awet</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION KENAPA HARUS BISNIS INI? -->
+    <section class="section section-grey" id="solusi">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">PELUANG PASAR MASIF</span>
+          <h2 class="section-title">92% Konsumen Memilih Tempat Makan & Belanja Berdasarkan Rating Google</h2>
+          <p class="section-desc">
+            Namun faktanya, 9 dari 10 pemilik usaha kesulitan mendapatkan ulasan karena proses manual yang merepotkan pelanggan. Di sinilah kartu fisik NFC Cardiloyalreview menjadi solusi mutlak!
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-badge-number">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6L6 18M6 6l12 12"></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Cara Lama (Mengecewakan)</h3>
+            <p class="step-text">
+              Kasir meminta: "Kak, tolong buka Google Maps, cari nama toko kami, scroll ke bawah, lalu beri rating ya". <strong>95% pelanggan menolak</strong> karena malas repot mengetik.
+            </p>
+          </div>
+
+          <div class="step-card" style="border-color: #FED7AA; background: #FFFFFF;">
+            <div class="step-badge-number">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="step-title" style="color: #EA580C;">Solusi Cardiloyalreview</h3>
+            <p class="step-text">
+              Tinggal tempelkan kartu pintar di meja kasir. Pelanggan cukup <strong>menempelkan HP (Tap NFC)</strong>, pop-up bintang 5 langsung terbuka otomatis tanpa ketik apa pun!
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-badge-number">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Peluang Cuan Reseller</h3>
+            <p class="step-text">
+              Jual ke restoran, kafe, klinik gigi, barbershop, salon kecantikan, hingga bengkel. Mereka <strong>sangat butuh rating</strong> untuk mengalahkan kompetitor sekitar!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION CARA KERJA (3 LANGKAH) -->
+    <section class="section" id="cara-kerja">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">CARA KERJA CEPAT</span>
+          <h2 class="section-title">Hanya 3 Langkah Mudah Menuju Ulasan Bintang 5</h2>
+          <p class="section-desc">
+            Teknologi nirkabel masa depan yang bekerja di hampir semua jenis smartphone Android dan iPhone modern.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-badge-number">01</div>
+            <h3 class="step-title">Tap atau Scan</h3>
+            <p class="step-text">
+              Pelanggan mendekatkan HP ke kartu pintar NFC di meja kasir atau scan QR Code cadangan jika HP tidak memiliki NFC.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-badge-number">02</div>
+            <h3 class="step-title">Form Review Terbuka</h3>
+            <p class="step-text">
+              Dalam 1 detik, browser HP langsung melompat ke form ulasan Google Maps resmi milik bisnis terkait.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-badge-number">03</div>
+            <h3 class="step-title">Klik Bintang 5 & Selesai</h3>
+            <p class="step-text">
+              Pelanggan memilih 5 bintang, menulis sedikit ulasan, dan menekan tombol Kirim. Reputasi bisnis langsung meroket!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SECTION HITUNG CUAN / SIMULASI POTENSI PROFIT -->
+    <section class="section section-grey" id="potensi">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">SIMULASI BISNIS NYATA</span>
+          <h2 class="section-title">Berapa Potensi Keuntungan Anda Menjadi Mitra?</h2>
+          <p class="section-desc">
+            Modal kartu dari supplier tangan pertama hanya Rp15.000/pcs. Lihat margin bersih yang bisa Anda kantongi setiap hari:
+          </p>
+        </div>
+
+        <div class="cuan-card">
+          <div class="cuan-grid">
+            <div class="cuan-item">
+              <div class="cuan-lbl">Modal Kartu Supplier</div>
+              <div class="cuan-price">Rp15.000</div>
+              <div class="cuan-note">Chip NTAG 215 presisi + cetak UV tahan gores</div>
+            </div>
+
+            <div class="cuan-item">
+              <div class="cuan-lbl">Harga Jual Rata-rata</div>
+              <div class="cuan-price">Rp99.000</div>
+              <div class="cuan-note">UMKM rela bayar Rp75rb s/d Rp150rb</div>
+            </div>
+
+            <div class="cuan-item highlight">
+              <div class="cuan-lbl" style="color: #C2410C;">Keuntungan Bersih/pcs</div>
+              <div class="cuan-price">Rp84.000</div>
+              <div class="cuan-note"><strong>Margin profit bersih >500%</strong></div>
+            </div>
+          </div>
+
+          <div class="cuan-summary-bar">
+            <div class="cuan-summary-text">
+              <h4>🔥 Jual 3 Kartu Saja Per Hari = Cuan Rp7.560.000 / Bulan!</h4>
+              <p>Belum termasuk pesanan grosir untuk jaringan cabang restoran dan komisi afiliasi 40%.</p>
+            </div>
+            <a href="#pricing" class="cuan-btn-calc">Ambil Peluang Sekarang →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. SECTION PRICING KEMITRAAN (ADAPTASI TERNAKCUAN #produk LIGHT MODE)
+         2 Kolom: Paket 1 (Rp69.000) vs Paket 2 Paling Populer (Rp119.000)
+         ===================================================================== -->
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">INVESTASI SEKALI BAYAR • LIFETIME ACCESS</span>
+          <h2 class="section-title">Pilih Paket Kemitraan Terbaik Anda</h2>
+          <p class="section-desc">
+            Akses seumur hidup tanpa biaya langganan bulanan tersembunyi. Dapatkan supplier langsung dan mulai raih omset sekarang juga!
+          </p>
+        </div>
+
+        <div class="pricing-grid-2col">
+          <!-- -------------------------------------------------------------
+               PAKET 1: AKSES SUPPLIER EKSKLUSIF (Rp69.000)
+               ------------------------------------------------------------- -->
+          <div class="pricing-card">
+            <div>
+              <div class="tier-category">STARTER RESELLER</div>
+              <h3 class="tier-title">AKSES SUPPLIER EKSKLUSIF</h3>
+              <p class="tier-desc">
+                Pilihan tepat untuk Anda yang ingin langsung mulai berjualan fisik dengan supplier termurah tanpa stok barang.
+              </p>
+
+              <!-- Price Box -->
+              <div class="price-box">
+                <div class="current-price-row">
+                  <span class="price-currency">Rp</span>
+                  <span class="price-number">69.000</span>
+                </div>
+                <div class="price-period">Sekali Bayar • Akses Seumur Hidup</div>
+              </div>
+
+              <!-- Benefit Checklist -->
+              <ul class="benefits-list">
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Kontak Supplier Tangan Pertama:</strong> Harga kartu fisik NFC (Chip NTAG 215) cuma <strong>Rp15.000/pcs</strong>.
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Tanpa Minimum Order (Bebas MOQ):</strong> Mau pesan 1 pcs untuk sampel atau puluhan kartu tetap harga grosir.
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Dukungan Sistem Dropship:</strong> Supplier kirim langsung ke alamat pelanggan Anda dengan nama toko Anda.
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Panduan Aktivasi Kartu:</strong> Video tutorial cara setting URL Google Review ke dalam chip kartu secara instan.
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Akses Grup Reseller VIP:</strong> Komunitas diskusi bersama mitra lain dan update supplier secara berkala.
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Template Foto Produk Dasar:</strong> Materi gambar siap pakai untuk posting promosi di status WA/IG.
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- CTA Button Paket 1 -->
+            <div>
+              <a href={WA_PAKET_1} target="_blank" rel="noopener noreferrer" class="btn-tier-cta btn-card-outline">
+                <span>Pilih Paket Supplier (Rp69rb)</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <div class="instant-guarantee-note">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>Akses supplier langsung dikirim setelah konfirmasi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- -------------------------------------------------------------
+               PAKET 2: PANDUAN LENGKAP A-Z + AFILIATOR (Rp119.000)
+               HIGHLIGHT / PALING POPULER (ADAPTASI TERNAKCUAN)
+               ------------------------------------------------------------- -->
+          <div class="pricing-card card-popular">
+            <!-- Floating Glowing Ribbon Badge -->
+            <div class="popular-floating-badge">
+              <span>🔥 Paling Populer & Best Value</span>
+            </div>
+
+            <div>
+              <div class="tier-category">ALL-IN-ONE BUSINESS ACCELERATOR</div>
+              <h3 class="tier-title">PANDUAN LENGKAP A-Z + AFILIATOR</h3>
+              <p class="tier-desc">
+                Paket komplit untuk Anda yang ingin langsung banjir orderan UMKM plus passive income 40% dari lisensi afiliasi.
+              </p>
+
+              <!-- Price Box with Strikethrough (TernakCuan Style) -->
+              <div class="price-box">
+                <div class="strikethrough-row">
+                  <span class="old-price">Rp350.000</span>
+                  <span class="discount-pill">HEMAT 66%</span>
+                </div>
+                <div class="current-price-row">
+                  <span class="price-currency" style="color: #EA580C;">Rp</span>
+                  <span class="price-number">119.000</span>
+                </div>
+                <div class="price-period" style="color: #9A3412; font-weight: 700;">
+                  Sekali Bayar • Akses Penuh Selamanya
+                </div>
+              </div>
+
+              <!-- Benefit Checklist Paket 2 (Lengkap & Detail) -->
+              <ul class="benefits-list">
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>SEMUA BENEFIT PAKET 1 SUDAH TERMASUK:</strong> Akses kontak supplier Rp15rb/pcs, tanpa minimum order, dropship, dan grup reseller VIP.
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Formula Rahasia Closing UMKM:</strong> Step-by-step cara menawarkan kartu ke cafe, klinik, restoran, dan toko retail tanpa penolakan.
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Skrip Chat Closing WhatsApp (Tinggal Copy-Paste):</strong> Kumpulan pesan pembuka, follow-up, hingga penanganan komplain terbukti berkonversi tinggi.
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Lisensi Komisi Afiliasi 40%:</strong> Hasilkan passive income otomatis setiap ada mitra baru yang bergabung melalui link rekomendasi Anda!
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Bank Konten Video Promosi Resolusi Tinggi:</strong> Akses Google Drive berisi puluhan video siap upload untuk TikTok, Reels & WA Story.
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Template Proposal & Surat Penawaran UMKM:</strong> Desain PDF/Canva profesional untuk pitching ke owner bisnis dan manajemen restoran.
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="check-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </div>
+                  <div>
+                    <strong>Prioritas Konsultasi & Bimbingan 1-on-1:</strong> Jalur prioritas konsultasi via WhatsApp jika Anda butuh panduan teknis maupun closing.
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- CTA Button Paket 2 -->
+            <div>
+              <a href={WA_PAKET_2} target="_blank" rel="noopener noreferrer" class="btn-tier-cta btn-card-filled">
+                <span>DAFTAR PAKET LENGKAP (Rp119rb) 🚀</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <div class="instant-guarantee-note" style="color: #C2410C; font-weight: 700;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                <span>Promo diskon 66% dapat berakhir sewaktu-waktu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust Badges Bar Under Pricing -->
+        <div class="pricing-trust-bar">
+          <div class="trust-col">
+            <div class="trust-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">Pembayaran Aman</div>
+              <div class="trust-sub">Transfer Bank & QRIS Instan</div>
+            </div>
+          </div>
+
+          <div class="trust-col">
+            <div class="trust-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">Akses Cepat 1 Menit</div>
+              <div class="trust-sub">Materi langsung dikirim ke WA</div>
+            </div>
+          </div>
+
+          <div class="trust-col">
+            <div class="trust-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">Komunitas VIP</div>
+              <div class="trust-sub">Wadah diskusi aktif sesama mitra</div>
+            </div>
+          </div>
+
+          <div class="trust-col">
+            <div class="trust-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="trust-title">Tanpa Biaya Bulanan</div>
+              <div class="trust-sub">Sekali bayar aktif selamanya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SECTION FAQ INTERAKTIF -->
+    <section class="section section-grey" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">PERTANYAAN UMUM</span>
+          <h2 class="section-title">Semua yang Perlu Anda Ketahui</h2>
+          <p class="section-desc">
+            Jawaban transparan untuk pertanyaan yang sering diajukan calon mitra sebelum bergabung.
+          </p>
+        </div>
+
+        <div class="faq-wrapper" id="faqAccordion">
+          <!-- FAQ 1 -->
+          <div class="faq-item active">
+            <button class="faq-question">
+              <span>Apakah saya harus punya mesin cetak atau keahlian coding?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              Sama sekali <strong>TIDAK PERLU</strong>. Kontak supplier tangan pertama yang kami berikan sudah melayani pencetakan kartu fisik custom nama/logo bisnis UMKM beserta penanaman chip NFC siap pakai. Anda hanya bertindak sebagai reseller atau konsultan yang menghubungkan UMKM dengan supplier.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Apakah ada syarat minimal order (MOQ) saat pesan ke supplier?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <strong>TIDAK ADA MINIMAL ORDER!</strong> Anda bisa memesan mulai dari 1 pcs kartu saja dengan harga tangan pertama Rp15.000/pcs. Supplier juga mendukung pengiriman secara dropship langsung ke alamat konsumen dengan nama toko Anda.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Bagaimana jika HP pelanggan tidak memiliki fitur NFC?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              Di bagian belakang kartu pintar Cardiloyalreview sudah dilengkapi dengan <strong>QR Code cadangan</strong>. Pelanggan yang HP-nya belum ada NFC cukup membuka kamera bawaan dan scan QR Code tersebut untuk langsung menuju halaman ulasan bintang 5 Google Maps.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Bagaimana sistem komisi afiliasi 40% di Paket 2 bekerja?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              Setelah mendaftar Paket 2, Anda akan mendapatkan lisensi afiliator resmi. Setiap kali ada orang yang mendaftar paket kemitraan Cardiloyalreview melalui rekomendasi atau link Anda, Anda berhak mendapatkan <strong>komisi 40%</strong> yang ditransfer langsung ke rekening bank atau e-wallet Anda!
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Bagaimana cara pengiriman akses materi setelah melakukan pembayaran?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              Setelah bukti transfer diverifikasi, admin kami akan langsung mengirimkan link akses kontak supplier, video tutorial, materi grup WhatsApp VIP, serta bonus bank konten video ke nomor WhatsApp Anda dalam waktu <strong>1–5 menit</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. BOTTOM CALL TO ACTION BANNER -->
+        <div class="bottom-cta-banner">
+          <div class="bottom-cta-glow"></div>
+          <h2 class="bottom-cta-h2">Siap Mulai Bisnis Kartu NFC Google Review Hari Ini?</h2>
+          <p class="bottom-cta-p">
+            Jangan tunggu sampai kompetitor di kota Anda mendahului. Ambil peluang emas ini sekarang selagi harga kemitraan masih dalam masa diskon promo!
+          </p>
+
+          <div class="bottom-cta-btn-group">
+            <a href={WA_PAKET_2} target="_blank" rel="noopener noreferrer" class="btn-primary-orange">
+              <span>Daftar Paket Lengkap (Rp119rb) 🚀</span>
+            </a>
+            <a href={WA_PAKET_1} target="_blank" rel="noopener noreferrer" class="btn-secondary-white" style="background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.3);">
+              <span>Ambil Paket Supplier (Rp69rb)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-wrap">
+            <img src="/logo-cardiloyal.png" alt="Cardi Loyal Review Logo" class="brand-logo-img" width="42" height="42" />
+            <div class="brand-title-box">
+              <span class="brand-name">Cardi Loyal <span>Review</span></span>
+              <span class="brand-tagline">Smart NFC Google Maps Review</span>
+            </div>
+          </div>
+          <p class="footer-brand-desc">
+            Solusi inovatif peningkatan reputasi digital dan rating Google Maps bisnis lokal di Indonesia melalui teknologi kartu pintar NFC & QR Code terintegrasi.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigasi Cepat</h4>
+          <ul class="footer-links">
+            <li><a href="#solusi">Kenapa NFC Review?</a></li>
+            <li><a href="#cara-kerja">Cara Kerja Kartu</a></li>
+            <li><a href="#potensi">Simulasi Potensi Cuan</a></li>
+            <li><a href="#pricing">Pilihan Paket Kemitraan</a></li>
+            <li><a href="#faq">Pertanyaan Umum (FAQ)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Pusat Bantuan</h4>
+          <ul class="footer-links">
+            <li>
+              <a href={WA_KONSULTASI} target="_blank" rel="noopener noreferrer">
+                WhatsApp Admin & Konsultasi
+              </a>
+            </li>
+            <li>
+              <a href="/cardiloyal/activation/demo" target="_blank" rel="noopener noreferrer">
+                Halaman Aktivasi Kartu
+              </a>
+            </li>
+            <li>
+              <a href="https://cardi.co.id" target="_blank" rel="noopener noreferrer">
+                Ekosistem Cardi Indonesia
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; {new Date().getFullYear()} <strong>Cardiloyalreview</strong>. Seluruh hak cipta dilindungi. Bagian dari Ekosistem Bisnis Cardi Indonesia.
+        </div>
+        <div>
+          <span>Light Mode Default • Desain Bersih & Modern</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 11. MOBILE STICKY CTA BAR -->
+  <div class="mobile-sticky-bar">
+    <a href="#pricing" class="btn-primary-orange" style="width: 100%; padding: 13px; font-size: 14.5px;">
+      <span>Lihat Pilihan Paket Kemitraan (Mulai Rp69rb)</span>
+    </a>
+  </div>
+
+  <!-- Interactive JavaScript: FAQ accordion & mobile menu -->
+  <script is:inline>
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        // Close other items
+        document.querySelectorAll('.faq-item').forEach((other) => {
+          if (other !== item) other.classList.remove('active');
+        });
+
+        // Toggle current item
+        item.classList.toggle('active', !isActive);
+      });
+    });
+
+    // Mobile Menu Scroll to section
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    if (mobileBtn) {
+      mobileBtn.addEventListener('click', () => {
+        const pricingEl = document.getElementById('pricing');
+        if (pricingEl) {
+          pricingEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
