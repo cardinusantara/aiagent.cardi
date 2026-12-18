@@ -1079,7 +1079,6 @@ _Dibuat otomatis via Cardi Smart NFC & AI MoM (cardi.co.id)_`}
               </a>
             </div>
           </div>
-          </div>
         </div>
       </section>
 
