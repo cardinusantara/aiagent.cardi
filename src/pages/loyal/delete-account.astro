@@ -1,0 +1,1494 @@
+---
+// Halaman Resmi Permohonan Penghapusan Akun & Data
+// Standar Kepatuhan Google Play Console (Hapus URL Akun)
+// Aplikasi: cardi agent ai loyal (com.cardi.loyalmobile)
+// Pengembang: PT Cardi Digital Nusantara (Cardi Nusantara)
+
+const pageTitle = "Permohonan Penghapusan Akun & Data | cardi agent ai loyal";
+const pageDescription = "Formulir dan prosedur resmi permohonan penghapusan akun serta data pengguna aplikasi cardi agent ai loyal (com.cardi.loyalmobile) sesuai kebijakan Google Play Store.";
+const TARGET_EMAIL = "support@cardiloyal.id";
+const EMAIL_SUBJECT = "Permintaan Hapus Akun cardi agent ai loyal";
+const SUPPORT_WA_DISPLAY = "+62 817-449-760";
+const SUPPORT_WA_URL = "https://api.whatsapp.com/send?phone=62817449760&text=Halo%20Customer%20Care%20cardi%20agent%20ai%20loyal%2C%20saya%20ingin%20mengajukan%20permohonan%20penghapusan%20akun.";
+const CANONICAL_URL = "https://aiagent.cardi.co.id/loyal/delete-account";
+const MANUAL_MAILTO_BODY = [
+  "Halo Tim Support Cardi Nusantara,",
+  "",
+  "Saya ingin mengajukan permohonan penghapusan akun aplikasi cardi agent ai loyal beserta seluruh data terkait secara permanen.",
+  "",
+  "Email Akun Terdaftar: [isi email akun Anda yang terdaftar di aplikasi]",
+  "No. HP / WhatsApp Terdaftar (opsional): [isi nomor HP terdaftar]",
+  "",
+  "Saya memahami bahwa proses ini bersifat permanen dan saldo poin, stempel, e-voucher aktif, serta riwayat tidak dapat dipulihkan.",
+  "",
+  "Terima kasih."
+].join("\n");
+const MANUAL_MAILTO_HREF = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(EMAIL_SUBJECT)}&body=${encodeURIComponent(MANUAL_MAILTO_BODY)}`;
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href={CANONICAL_URL} />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:site_name" content="cardi agent ai loyal" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={CANONICAL_URL} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDescription} />
+  <meta property="og:image" content="https://aiagent.cardi.co.id/logos/loyal/icon-loyal-app.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --blue: #0258a4;
+      --blue-dark: #01417a;
+      --blue-light: #EEF4FF;
+      --blue-border: rgba(2, 88, 164, 0.16);
+
+      --ink: #0A1633;
+      --body: #3D4B6B;
+      --muted: #64748B;
+      --subtle: #94A3B8;
+
+      --white: #FFFFFF;
+      --soft: #F8FAFD;
+      --soft-alt: #F1F5F9;
+      --line: #E6ECF7;
+      --line-hover: #CBD5E1;
+
+      --danger: #DC2626;
+      --danger-hover: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FCA5A5;
+
+      --success: #059669;
+      --success-soft: #ECFDF5;
+      --success-border: #A7F3D0;
+
+      --warning: #D97706;
+      --warning-soft: #FFFBEB;
+      --warning-border: #FDE68A;
+
+      --shadow-sm: 0 2px 8px rgba(10, 22, 51, 0.04);
+      --shadow-md: 0 10px 30px rgba(10, 22, 51, 0.06);
+      --shadow-lg: 0 20px 45px rgba(10, 22, 51, 0.09);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-lg: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: var(--body);
+      background:
+        radial-gradient(circle at 80% 5%, rgba(30, 79, 255, 0.05), transparent 35%),
+        radial-gradient(circle at 15% 15%, rgba(2, 88, 164, 0.04), transparent 30%),
+        linear-gradient(180deg, #FFFFFF 0%, #F8FAFD 100%);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--soft-alt);
+      color: var(--ink);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+
+    /* Sticky Navbar */
+    .navbar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--blue-border);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav-back {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--body);
+      padding: 8px 16px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-nav-back:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--soft);
+      transform: translateX(-2px);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      text-align: center;
+      padding: 44px 0 28px;
+    }
+
+    .badge-compliance {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 3.8vw, 38px);
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero-title .danger-text {
+      color: var(--danger);
+      background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Meta Cards Grid (Google Play Requirements) */
+    .app-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 28px 0 36px;
+    }
+
+    .meta-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .meta-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-border);
+    }
+
+    .meta-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--blue-light);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .meta-card-icon.red {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .meta-card-icon.amber {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .meta-card-info {
+      overflow: hidden;
+    }
+
+    .meta-card-info h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .meta-card-info p {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    /* Layout Content Grid */
+    .content-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 60px;
+    }
+
+    /* White Cards */
+    .clean-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .clean-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-icon-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .card-icon-pill.blue {
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .form-label .req {
+      color: var(--danger);
+    }
+
+    .form-control {
+      width: 100%;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    .form-control:focus {
+      background: #FFFFFF;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(2, 88, 164, 0.12);
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Consent Checkbox */
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #FFFBFB;
+      border: 1px solid var(--danger-border);
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+
+    .consent-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--danger);
+      margin-top: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .consent-box label {
+      font-size: 12.5px;
+      color: var(--body);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .consent-box label strong {
+      color: var(--danger);
+    }
+
+    /* Action Buttons */
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: linear-gradient(135deg, #B91C1C 0%, #991B1B 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Success State */
+    .submission-success {
+      display: none;
+      text-align: center;
+      padding: 24px 12px;
+      animation: fadeIn 0.35s ease-out;
+    }
+
+    .submission-success.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .success-icon-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      border: 2px solid var(--success-border);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 18px;
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.15);
+    }
+
+    .success-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .success-lead {
+      font-size: 14px;
+      color: var(--body);
+      max-width: 480px;
+      margin: 0 auto 18px;
+      line-height: 1.6;
+    }
+
+    .success-destination-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .success-timeline-box {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--body);
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .success-timeline-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .success-timeline-box li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .success-timeline-box li i {
+      color: var(--success);
+      margin-top: 3px;
+    }
+
+    .success-actions-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-action-alt {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--body);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-action-alt:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--soft);
+      transform: translateY(-1px);
+    }
+
+    .btn-action-alt.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .btn-action-alt.primary:hover {
+      background: var(--blue-dark);
+      color: #FFFFFF;
+    }
+
+    /* Side Column Cards */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* In-app deletion steps */
+    .inapp-steps-box {
+      background: var(--soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--body);
+      line-height: 1.65;
+    }
+
+    .inapp-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .inapp-step-chip {
+      display: inline-flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 4px 9px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inapp-step-chip.danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .inapp-arrow {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* Policy Breakdown Lists */
+    .policy-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+
+    .policy-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-item.danger-border {
+      border-left: 4px solid var(--danger);
+      background: #FFFBFB;
+    }
+
+    .policy-item.warning-border {
+      border-left: 4px solid var(--warning);
+      background: #FFFDF9;
+    }
+
+    .policy-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .policy-item-desc {
+      font-size: 12.5px;
+      color: var(--body);
+      line-height: 1.55;
+    }
+
+    .policy-bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--body);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Manual Email Instruction Box */
+    .manual-email-card {
+      background: linear-gradient(180deg, #F8FAFD 0%, #FFFFFF 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .manual-email-target {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border: 1px dashed var(--blue-border);
+      border-radius: 10px;
+      margin: 14px 0 10px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .manual-wa-target {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--success);
+      text-decoration: none;
+    }
+
+    .manual-wa-target:hover {
+      filter: brightness(0.97);
+    }
+
+    .btn-copy-format {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      transition: all 0.2s ease;
+      margin-top: 4px;
+    }
+
+    .btn-copy-format:hover {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    /* FAQ Card */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+      transition: border-color 0.15s ease;
+    }
+
+    .faq-item.active {
+      border-color: var(--blue-border);
+    }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: inherit;
+    }
+
+    .faq-btn i {
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.active .faq-btn i {
+      transform: rotate(180deg);
+      color: var(--blue);
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 16px 14px;
+      font-size: 12.5px;
+      color: var(--body);
+      line-height: 1.55;
+    }
+
+    .faq-item.active .faq-body {
+      display: block;
+    }
+
+    /* Clean Footer */
+    .page-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--line);
+      background: #FFFFFF;
+      padding: 32px 0 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--body);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue);
+    }
+
+    .footer-sep {
+      color: var(--line);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .app-meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .content-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .clean-card {
+        padding: 22px 18px;
+      }
+      .hero-header {
+        padding: 32px 0 20px;
+      }
+      .brand-badge {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <div class="navbar-wrapper">
+    <div class="container">
+      <nav class="navbar">
+        <a href="/loyal/" class="brand" aria-label="cardi agent ai loyal">
+          <img
+            src="/logos/loyal/logo-loyal-dark.png"
+            onerror="this.onerror=null;this.src='/logo-cardi-loyal-terbaru.png';"
+            alt="cardi agent ai loyal"
+            class="brand-logo"
+          />
+          <span class="brand-badge"><i class="fa-solid fa-mobile-screen"></i> Loyal App Portal</span>
+        </a>
+
+        <div class="nav-actions">
+          <a href="https://cardi.co.id" class="btn-nav-back" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>cardi.co.id</span>
+          </a>
+          <a href="/loyal/" class="btn-nav-back">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Kembali ke Cardi Loyal</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Header Section -->
+    <header class="hero-header">
+      <div class="badge-compliance">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Google Play User Data &amp; Account Deletion Policy Compliant</span>
+      </div>
+
+      <h1 class="hero-title">
+        Permohonan <span class="danger-text">Penghapusan Akun &amp; Data</span>
+      </h1>
+
+      <p class="hero-lead">
+        Halaman resmi ini ditujukan khusus bagi pengguna aplikasi <strong>cardi agent ai loyal</strong> (<code>com.cardi.loyalmobile</code>) yang ingin mengajukan penghapusan akun serta seluruh data terkait secara permanen.
+      </p>
+    </header>
+
+    <!-- App & Developer Identification Metadata (Syarat Wajib Google Play) -->
+    <section class="app-meta-grid" aria-label="Informasi Resmi Aplikasi dan Pengembang">
+      <div class="meta-card">
+        <div class="meta-card-icon">
+          <img
+            src="/logos/loyal/icon-loyal-app.png"
+            onerror="this.onerror=null;this.src='/logos/loyal/icon-loyal-square.png';"
+            alt="cardi agent ai loyal"
+            style="width:36px;height:36px;border-radius:8px;object-fit:cover;"
+          />
+        </div>
+        <div class="meta-card-info">
+          <h4>Nama Aplikasi</h4>
+          <p>cardi agent ai loyal</p>
+        </div>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-card-icon">
+          <i class="fa-solid fa-building-shield"></i>
+        </div>
+        <div class="meta-card-info">
+          <h4>Nama Pengembang</h4>
+          <p>Cardi Nusantara</p>
+        </div>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-card-icon amber">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+        </div>
+        <div class="meta-card-info">
+          <h4>Estimasi Waktu Proses</h4>
+          <p>Maksimal 7 Hari Kerja</p>
+        </div>
+      </div>
+
+      <div class="meta-card">
+        <div class="meta-card-icon red">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <div class="meta-card-info">
+          <h4>Email Bantuan</h4>
+          <p>{TARGET_EMAIL}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Layout -->
+    <div class="content-layout">
+
+      <!-- LEFT COLUMN: Formulir Pengajuan Hapus Akun -->
+      <section class="clean-card" id="formCard">
+        <div class="clean-card-header">
+          <div class="card-icon-pill">
+            <i class="fa-solid fa-user-xmark"></i>
+          </div>
+          <div>
+            <h2 class="card-title">Formulir Pengajuan Hapus Akun</h2>
+            <p class="card-desc">Permohonan akan diteruskan ke tim bantuan resmi di <strong>{TARGET_EMAIL}</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Form Interactive -->
+        <form id="deleteAccountForm" onsubmit="handleLoyalDeleteSubmit(event)">
+          <!-- Email / No. HP Input -->
+          <div class="form-group">
+            <label class="form-label" for="userIdentifier">
+              Email / No. HP Terdaftar <span class="req">*</span>
+            </label>
+            <input
+              type="text"
+              id="userIdentifier"
+              name="identifier"
+              class="form-control"
+              placeholder="email@anda.com atau 0812xxxxxxxx"
+              required
+              autocomplete="username"
+            />
+            <p class="form-hint">Masukkan email atau nomor HP/WhatsApp yang terdaftar pada aplikasi <strong>cardi agent ai loyal</strong>.</p>
+          </div>
+
+          <!-- Alasan Penghapusan (Opsional) -->
+          <div class="form-group">
+            <label class="form-label" for="deleteReason">
+              Alasan Penghapusan (Opsional)
+            </label>
+            <select id="deleteReason" name="alasan" class="form-control">
+              <option value="Sudah tidak menggunakan aplikasi">Sudah tidak menggunakan aplikasi</option>
+              <option value="Ingin mengganti akun baru">Ingin mendaftar ulang dengan akun baru</option>
+              <option value="Preferensi privasi & keamanan data">Preferensi privasi &amp; keamanan data</option>
+              <option value="Beralih ke layanan lain">Beralih ke layanan lain</option>
+              <option value="Alasan lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <!-- Catatan Tambahan (Opsional) -->
+          <div class="form-group">
+            <label class="form-label" for="userNotes">
+              Catatan Tambahan (Opsional)
+            </label>
+            <textarea
+              id="userNotes"
+              name="catatan"
+              class="form-control form-textarea"
+              placeholder="Tuliskan ID pengguna, kendala, atau catatan khusus bila ada..."
+              rows="3"
+            ></textarea>
+          </div>
+
+          <!-- Checkbox Persetujuan -->
+          <div class="consent-box">
+            <input type="checkbox" id="confirmConsent" required />
+            <label for="confirmConsent">
+              <strong>Saya menyatakan dan memahami</strong> bahwa penghapusan akun <strong>cardi agent ai loyal</strong> bersifat permanen. Seluruh profil akun, kartu QR Member digital, progres stempel, saldo poin reward, e-voucher aktif di <em>Vouchermu</em>, serta riwayat transaksi akan dihapus permanen.
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Kirim Permohonan Hapus Akun</span>
+          </button>
+        </form>
+
+        <!-- SUCCESS / SUBMISSION INSTRUCTION STATE -->
+        <div class="submission-success" id="submissionSuccess">
+          <div class="success-icon-badge">
+            <i class="fa-solid fa-envelope-open-text" id="successIcon"></i>
+          </div>
+
+          <h3 class="success-title" id="successTitle">Draf Permohonan Siap Dikirim</h3>
+          <p class="success-lead" id="successLead">
+            <span id="successLeadPrefix">Permohonan penghapusan akun untuk </span><strong id="displayIdentifier"></strong><span id="successLeadSuffix"> telah disiapkan menuju alamat dukungan resmi kami:</span>
+          </p>
+
+          <div class="success-destination-pill">
+            <i class="fa-solid fa-envelope-circle-check"></i>
+            <span>{TARGET_EMAIL}</span>
+          </div>
+
+          <div class="success-timeline-box">
+            <strong style="color: var(--ink); font-size: 13.5px;"><i class="fa-solid fa-circle-info" style="color: var(--blue);"></i> Instruksi Pengiriman &amp; Proses Verifikasi:</strong>
+            <ul>
+              <li>
+                <i class="fa-solid fa-paper-plane"></i>
+                <div id="instructionPrimaryText">
+                  <strong>Kirim Email Permohonan:</strong> Pastikan aplikasi email Anda terbuka dan kirim pesan yang sudah terisi otomatis ke <strong>{TARGET_EMAIL}</strong> dengan subjek <em>"{EMAIL_SUBJECT}"</em> menggunakan email yang terdaftar di aplikasi.
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <div>
+                  <strong>Verifikasi &amp; Pembersihan Data:</strong> Setelah kepemilikan akun diverifikasi, akun dan seluruh data terkait dihapus permanen dalam waktu <strong>maksimal 7 hari kerja</strong>.
+                </div>
+              </li>
+              <li>
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <div>
+                  <strong>Alternatif Hapus Instan:</strong> Anda juga dapat menghapus akun langsung dari aplikasi melalui menu <em>Profil Saya &rarr; Hapus Akun &rarr; ketik HAPUS &rarr; Hapus Akun Saya</em>.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="success-actions-row">
+            <a id="btnMailFollowUp" href={MANUAL_MAILTO_HREF} class="btn-action-alt primary">
+              <i class="fa-solid fa-envelope"></i> Kirim via Email ({TARGET_EMAIL})
+            </a>
+            <button type="button" id="btnCopySubmitted" class="btn-action-alt" onclick="copySubmittedMessage()">
+              <i class="fa-regular fa-copy"></i> <span id="copySubmittedLabel">Salin Isi Permohonan</span>
+            </button>
+            <a href={SUPPORT_WA_URL} target="_blank" rel="noopener" class="btn-action-alt" style="color: #059669; border-color: #A7F3D0;">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp ({SUPPORT_WA_DISPLAY})
+            </a>
+            <button type="button" class="btn-action-alt" onclick="resetDeleteForm()">
+              <i class="fa-solid fa-rotate-left"></i> Ubah Data
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Hapus di Aplikasi, Keterangan Data, Email Manual & FAQ -->
+      <aside class="side-stack">
+
+        <!-- Cara Hapus Langsung di Aplikasi -->
+        <section class="clean-card" style="padding: 24px;">
+          <div class="clean-card-header" style="margin-bottom: 14px; padding-bottom: 12px;">
+            <div class="card-icon-pill blue">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <div>
+              <h3 style="font-size: 16px; font-weight: 800; color: var(--ink);">Cara Hapus Langsung di Aplikasi</h3>
+              <p class="card-desc">Hapus akun secara instan tanpa menunggu antrean email.</p>
+            </div>
+          </div>
+
+          <div class="inapp-steps-box">
+            <p>
+              Buka aplikasi <strong>cardi agent ai loyal</strong> &rarr; masuk ke menu <strong>Profil Saya</strong> &rarr; pilih <strong>Hapus Akun</strong> &rarr; ketik <code>HAPUS</code> &rarr; klik <strong>Hapus Akun Saya</strong>.
+            </p>
+            <div class="inapp-flow" aria-hidden="true">
+              <span class="inapp-step-chip">cardi agent ai loyal</span>
+              <span class="inapp-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+              <span class="inapp-step-chip">Profil Saya</span>
+              <span class="inapp-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+              <span class="inapp-step-chip">Hapus Akun</span>
+              <span class="inapp-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+              <span class="inapp-step-chip danger">Ketik HAPUS</span>
+              <span class="inapp-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+              <span class="inapp-step-chip danger">Hapus Akun Saya</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Keterangan Data Pengguna (Syarat Google Play) -->
+        <section class="clean-card" style="padding: 24px;">
+          <div class="clean-card-header" style="margin-bottom: 16px; padding-bottom: 12px;">
+            <div class="card-icon-pill blue">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <div>
+              <h3 style="font-size: 16px; font-weight: 800; color: var(--ink);">Keterangan Data Pengguna</h3>
+              <p class="card-desc">Transparansi sesuai pedoman Google Play Console.</p>
+            </div>
+          </div>
+
+          <!-- Data Dihapus Permanen -->
+          <div class="policy-item danger-border">
+            <div class="policy-item-title">
+              <i class="fa-solid fa-trash-can" style="color: var(--danger);"></i>
+              <span>Data yang Dihapus Permanen:</span>
+            </div>
+            <ul class="policy-bullet-list">
+              <li>Informasi akun &amp; profil (nama, email, nomor telepon/WhatsApp terdaftar, tanggal lahir, ID pengguna) dan kartu QR Member digital.</li>
+              <li>Progres stempel transaksi yang sedang berjalan.</li>
+              <li>Total saldo poin reward dan e-voucher aktif di <code>Vouchermu</code>.</li>
+              <li>Arsip riwayat transaksi, klaim struk belanja, dan catatan evaluasi layanan.</li>
+            </ul>
+          </div>
+
+          <!-- Data Disimpan Sementara -->
+          <div class="policy-item warning-border">
+            <div class="policy-item-title">
+              <i class="fa-solid fa-shield-halved" style="color: var(--warning);"></i>
+              <span>Data yang Disimpan Sementara &amp; Masa Retensi:</span>
+            </div>
+            <p class="policy-item-desc">
+              Data cadangan (backup) sistem dan catatan log teknis keamanan dapat tersimpan sementara hingga maksimal <strong>30 hari</strong> sebelum terhapus otomatis sesuai siklus pencadangan server, kecuali diwajibkan lebih lama oleh ketentuan hukum yang berlaku.
+            </p>
+          </div>
+        </section>
+
+        <!-- Instruksi Pengajuan via Email Manual (Syarat Google Play) -->
+        <section class="manual-email-card">
+          <h3 style="font-size: 15px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-envelope-open-text" style="color: var(--blue);"></i>
+            Instruksi Pengajuan via Email Manual
+          </h3>
+          <p style="font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.5;">
+            Pengguna juga dapat mengajukan permohonan penghapusan akun secara langsung dengan mengirimkan email ke alamat bantuan resmi kami:
+          </p>
+
+          <div class="manual-email-target">
+            <i class="fa-solid fa-at"></i>
+            <span>{TARGET_EMAIL}</span>
+          </div>
+
+          <a href={SUPPORT_WA_URL} target="_blank" rel="noopener" class="manual-wa-target">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp Customer Care (Opsional): {SUPPORT_WA_DISPLAY}</span>
+          </a>
+
+          <p style="font-size: 12px; color: var(--body); line-height: 1.55;">
+            Gunakan subjek: <strong>"{EMAIL_SUBJECT}"</strong>. Mohon kirimkan dari alamat email yang terdaftar di aplikasi <strong>cardi agent ai loyal</strong> dan cantumkan email akun yang ingin dihapus.
+          </p>
+
+          <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-copy-format" onclick="copySupportEmail(event)">
+              <i class="fa-regular fa-copy"></i>
+              <span id="copyEmailLabel">Salin Email</span>
+            </button>
+            <button type="button" class="btn-copy-format" onclick="copyTemplateEmail(event)">
+              <i class="fa-regular fa-file-lines"></i>
+              <span id="copyBtnLabel">Salin Format Email</span>
+            </button>
+            <a
+              id="directMailLink"
+              href={MANUAL_MAILTO_HREF}
+              class="btn-copy-format"
+              style="background: #FFFFFF; color: var(--body); text-decoration: none;"
+            >
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Email
+            </a>
+          </div>
+        </section>
+
+        <!-- Pertanyaan Umum (FAQ) Ringkas -->
+        <section class="clean-card" style="padding: 24px;">
+          <h3 style="font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-circle-question" style="color: var(--blue);"></i>
+            Pertanyaan Umum (FAQ)
+          </h3>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-btn" onclick="toggleFaqItem(this)">
+                <span>Berapa lama proses penghapusan?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="faq-body">
+                <strong>Langsung (instan)</strong> melalui aplikasi pada menu <em>Profil Saya &rarr; Hapus Akun</em>. Untuk pengajuan melalui email atau formulir ini, permohonan diproses <strong>maksimal 7 hari kerja</strong> setelah verifikasi kepemilikan akun.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" onclick="toggleFaqItem(this)">
+                <span>Apakah akun yang sudah dihapus dapat dipulihkan?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="faq-body">
+                <strong>Tidak.</strong> Setelah penghapusan permanen diproses, seluruh saldo poin reward, progres stempel, e-voucher aktif di <em>Vouchermu</em>, dan riwayat transaksi tidak dapat dikembalikan lagi.
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="page-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="/loyal/">Beranda Cardi Loyal</a>
+        <span class="footer-sep">&bull;</span>
+        <a href="/">Cardi Agent AI 24/7</a>
+        <span class="footer-sep">&bull;</span>
+        <a href={`mailto:${TARGET_EMAIL}`}>{TARGET_EMAIL}</a>
+        <span class="footer-sep">&bull;</span>
+        <a href={SUPPORT_WA_URL} target="_blank" rel="noopener">WhatsApp Customer Care ({SUPPORT_WA_DISPLAY})</a>
+      </div>
+      <p>&copy; {new Date().getFullYear()} cardi agent ai loyal - PT Cardi Digital Nusantara (Cardi Nusantara). Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ TARGET_EMAIL, EMAIL_SUBJECT }}>
+    let lastSubmittedMessage = '';
+
+    // FAQ Accordion Toggle
+    function toggleFaqItem(btn) {
+      const item = btn.closest('.faq-item');
+      item.classList.toggle('active');
+    }
+
+    // Copy Target Email Address
+    function copySupportEmail(e) {
+      e.preventDefault();
+      navigator.clipboard.writeText(TARGET_EMAIL).then(() => {
+        const lbl = document.getElementById('copyEmailLabel');
+        const orig = lbl.innerText;
+        lbl.innerText = 'Email Tersalin!';
+        setTimeout(() => { lbl.innerText = orig; }, 2200);
+      }).catch(err => {
+        console.error('Copy email failed', err);
+      });
+    }
+
+    // Copy Full Email Format
+    function copyTemplateEmail(e) {
+      e.preventDefault();
+      const template =
+`Kepada: ${TARGET_EMAIL}
+Subjek: ${EMAIL_SUBJECT}
+
+Halo Tim Support Cardi Nusantara,
+
+Saya ingin mengajukan permohonan penghapusan akun aplikasi cardi agent ai loyal (com.cardi.loyalmobile) beserta seluruh data yang tersimpan secara permanen.
+
+Rincian Akun:
+- Email Akun Terdaftar: [Isi email akun yang terdaftar di aplikasi]
+- No. HP / WhatsApp Terdaftar (opsional): [Isi nomor HP terdaftar]
+- Tanggal Permohonan: ${new Date().toLocaleDateString('id-ID')}
+
+Saya memahami bahwa proses ini bersifat permanen dan seluruh profil, kartu QR Member, progres stempel, saldo poin reward, e-voucher aktif, serta riwayat transaksi saya akan dihapus permanen.
+
+Terima kasih.`;
+
+      navigator.clipboard.writeText(template).then(() => {
+        const lbl = document.getElementById('copyBtnLabel');
+        const orig = lbl.innerText;
+        lbl.innerText = 'Format Tersalin!';
+        setTimeout(() => { lbl.innerText = orig; }, 2200);
+      }).catch(err => {
+        console.error('Copy template failed', err);
+      });
+    }
+
+    function copySubmittedMessage() {
+      if (!lastSubmittedMessage) return;
+      navigator.clipboard.writeText(lastSubmittedMessage).then(() => {
+        const lbl = document.getElementById('copySubmittedLabel');
+        const orig = lbl.innerText;
+        lbl.innerText = 'Isi Tersalin!';
+        setTimeout(() => { lbl.innerText = orig; }, 2200);
+      }).catch(err => {
+        console.error('Copy submitted message failed', err);
+      });
+    }
+
+    function resetDeleteForm() {
+      document.getElementById('submissionSuccess').classList.remove('show');
+      document.getElementById('deleteAccountForm').style.display = 'block';
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Kirim Permohonan Hapus Akun</span>';
+    }
+
+    // Form Submission -> support@cardiloyal.id + mailto fallback
+    async function handleLoyalDeleteSubmit(e) {
+      e.preventDefault();
+      const identifierInput = document.getElementById('userIdentifier');
+      const reasonInput = document.getElementById('deleteReason');
+      const notesInput = document.getElementById('userNotes');
+      const submitBtn = document.getElementById('submitBtn');
+
+      const identifier = (identifierInput?.value || '').trim();
+      const reason = reasonInput?.value || '-';
+      const notes = (notesInput?.value || '').trim() || '-';
+
+      if (!identifier) return;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Menyiapkan Permohonan...';
+
+      const submittedAt = new Date().toLocaleString('id-ID');
+      const mailSubject = `${EMAIL_SUBJECT} (${identifier})`;
+      const mailBody =
+        `Halo Tim Support Cardi Nusantara,\n\n` +
+        `Saya mengajukan permohonan penghapusan akun aplikasi cardi agent ai loyal (com.cardi.loyalmobile) beserta seluruh data terkait secara permanen.\n\n` +
+        `Rincian Akun:\n` +
+        `- Email / No. HP Terdaftar: ${identifier}\n` +
+        `- Alasan Penghapusan: ${reason}\n` +
+        `- Catatan Tambahan: ${notes}\n` +
+        `- Tanggal Pengajuan: ${submittedAt}\n\n` +
+        `Saya memahami bahwa penghapusan akun bersifat permanen dan data poin, stempel, e-voucher aktif, serta riwayat tidak dapat dipulihkan.\n\n` +
+        `Terima kasih.`;
+
+      lastSubmittedMessage = `Kepada: ${TARGET_EMAIL}\nSubjek: ${mailSubject}\n\n${mailBody}`;
+      const mailtoUrl = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+
+      let deliveredViaAjax = false;
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            email_atau_no_hp: identifier,
+            alasan: reason,
+            catatan: notes,
+            aplikasi: 'cardi agent ai loyal',
+            package_id: 'com.cardi.loyalmobile',
+            pengembang: 'Cardi Nusantara',
+            tanggal_pengajuan: submittedAt,
+            _subject: mailSubject,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+        if (res.ok) {
+          const result = await res.json();
+          deliveredViaAjax = result?.success === true || result?.success === 'true';
+        }
+      } catch (err) {
+        deliveredViaAjax = false;
+      }
+
+      document.getElementById('deleteAccountForm').style.display = 'none';
+      const successCard = document.getElementById('submissionSuccess');
+      successCard.classList.add('show');
+
+      document.getElementById('displayIdentifier').textContent = identifier;
+      document.getElementById('btnMailFollowUp').href = mailtoUrl;
+
+      const successIcon = document.getElementById('successIcon');
+      const successTitle = document.getElementById('successTitle');
+      const successLeadPrefix = document.getElementById('successLeadPrefix');
+      const successLeadSuffix = document.getElementById('successLeadSuffix');
+      const instructionPrimaryText = document.getElementById('instructionPrimaryText');
+
+      if (deliveredViaAjax) {
+        successIcon.className = 'fa-solid fa-check';
+        successTitle.textContent = 'Permohonan Berhasil Dikirim!';
+        successLeadPrefix.textContent = 'Data permohonan penghapusan akun untuk ';
+        successLeadSuffix.textContent = ' telah dikirimkan ke tim bantuan resmi kami di:';
+        instructionPrimaryText.innerHTML = `<strong>Konfirmasi Email (Opsional):</strong> Permohonan Anda telah diteruskan ke <strong>${TARGET_EMAIL}</strong>. Jika ingin mengirim salinan langsung dari email terdaftar Anda, klik tombol <em>Kirim via Email</em> di bawah.`;
+      } else {
+        successIcon.className = 'fa-solid fa-envelope-open-text';
+        successTitle.textContent = 'Kirim Permohonan via Email Anda';
+        successLeadPrefix.textContent = 'Draf email permohonan penghapusan akun untuk ';
+        successLeadSuffix.textContent = ' telah disiapkan otomatis ke:';
+        instructionPrimaryText.innerHTML = `<strong>Langkah Wajib:</strong> Klik tombol <strong>Kirim via Email (${TARGET_EMAIL})</strong> di bawah (atau kirim manual dari email terdaftar Anda dengan subjek <em>"${EMAIL_SUBJECT}"</em>) agar tim kami dapat memverifikasi kepemilikan akun Anda.`;
+        // Open default mail client automatically as fallback
+        window.location.href = mailtoUrl;
+      }
+
+      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    window.toggleFaqItem = toggleFaqItem;
+    window.copySupportEmail = copySupportEmail;
+    window.copyTemplateEmail = copyTemplateEmail;
+    window.copySubmittedMessage = copySubmittedMessage;
+    window.resetDeleteForm = resetDeleteForm;
+    window.handleLoyalDeleteSubmit = handleLoyalDeleteSubmit;
+  </script>
+</body>
+</html>
